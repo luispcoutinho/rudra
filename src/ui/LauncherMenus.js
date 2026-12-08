@@ -34,7 +34,7 @@ export function setupFilterMenu(ctx) {
         style_class: 'rudra-header-btn'
     });
 
-    let filterButtonBox = new St.BoxLayout({ vertical: false, y_align: Clutter.ActorAlign.CENTER });
+    let filterButtonBox = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, y_align: Clutter.ActorAlign.CENTER });
     ctx._filterIcon = new St.Icon({
         icon_name: 'system-search-symbolic',
         icon_size: 22,
@@ -54,7 +54,7 @@ export function setupFilterMenu(ctx) {
 
     ctx._filterMenuWrapper = new Clutter.Actor();
     ctx._filterMenu = new St.BoxLayout({
-        vertical: true,
+        orientation: Clutter.Orientation.VERTICAL,
         visible: false,
         reactive: true,
         style_class: 'rudra-dropdown-menu',
@@ -65,7 +65,7 @@ export function setupFilterMenu(ctx) {
     ctx._filterScroll.set_policy(St.PolicyType.NEVER, St.PolicyType.AUTOMATIC);
     ctx._filterScroll.set_overlay_scrollbars(false);
     ctx._filterScroll.add_style_class_name('rudra-scroll-clear');
-    ctx._filterList = new St.BoxLayout({ vertical: true, x_expand: true });
+    ctx._filterList = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true });
     ctx._filterScroll.set_child(ctx._filterList);
     ctx._filterMenu.add_child(ctx._filterScroll);
 
@@ -85,7 +85,7 @@ export function setupFilterMenu(ctx) {
         ctx._filterOptions.forEach(opt => {
             let itemBtn = new St.Button({ reactive: true, x_expand: true, style_class: 'rudra-menu-item' });
 
-            let box = new St.BoxLayout({ vertical: false, x_expand: true });
+            let box = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
             let checkIcon = new St.Icon({
                 icon_name: 'object-select-symbolic',
                 icon_size: 14,
@@ -181,7 +181,7 @@ export function setupFilterMenu(ctx) {
 
 export function setupViewToggle(ctx) {
     ctx._viewToggleBox = new St.BoxLayout({
-        vertical: false,
+        orientation: Clutter.Orientation.HORIZONTAL,
         visible: false,
         style_class: 'rudra-view-toggle',
         style: 'margin-right: 12px; background-color: rgba(255,255,255,0.05); border-radius: 20px; padding: 3px;',
@@ -251,7 +251,7 @@ export function setupCategoryMenu(ctx) {
         style_class: 'rudra-cat-btn'
     });
 
-    let catBox = new St.BoxLayout({ vertical: false, y_align: Clutter.ActorAlign.CENTER });
+    let catBox = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, y_align: Clutter.ActorAlign.CENTER });
     ctx._catLabel = new St.Label({
         text: 'All',
         style: 'color: rgba(255,255,255,0.9); font-size: 14px; font-weight: bold; margin-right: 6px;',
@@ -270,7 +270,7 @@ export function setupCategoryMenu(ctx) {
 
     ctx._categoryMenuWrapper = new Clutter.Actor();
     ctx._categoryMenu = new St.BoxLayout({
-        vertical: true,
+        orientation: Clutter.Orientation.VERTICAL,
         visible: false,
         reactive: true,
         style_class: 'rudra-dropdown-menu',
@@ -281,7 +281,7 @@ export function setupCategoryMenu(ctx) {
     ctx._categoryScroll.set_policy(St.PolicyType.NEVER, St.PolicyType.AUTOMATIC);
     ctx._categoryScroll.set_overlay_scrollbars(false);
     ctx._categoryScroll.add_style_class_name('rudra-scroll-clear');
-    ctx._categoryList = new St.BoxLayout({ vertical: true, x_expand: true });
+    ctx._categoryList = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true });
     ctx._categoryScroll.set_child(ctx._categoryList);
     ctx._categoryMenu.add_child(ctx._categoryScroll);
 
@@ -303,7 +303,7 @@ export function setupCategoryMenu(ctx) {
         categories.forEach(cat => {
             let itemBtn = new St.Button({ reactive: true, x_expand: true, style_class: 'rudra-menu-item' });
 
-            let box = new St.BoxLayout({ vertical: false, x_expand: true });
+            let box = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
             let isSelected = (getCurrentCat() === cat);
             let checkIcon = new St.Icon({
                 icon_name: 'object-select-symbolic',
@@ -368,7 +368,7 @@ export function setupTagMenu(ctx) {
         style_class: 'rudra-cat-btn'
     });
 
-    let tagBoxBox = new St.BoxLayout({ vertical: false, y_align: Clutter.ActorAlign.CENTER });
+    let tagBoxBox = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, y_align: Clutter.ActorAlign.CENTER });
     ctx._tagLabel = new St.Label({
         text: 'All Tags',
         style: 'color: rgba(255,255,255,0.9); font-size: 14px; font-weight: bold; margin-right: 6px;',
@@ -393,7 +393,7 @@ export function setupTagMenu(ctx) {
 
     ctx._tagMenuWrapper = new Clutter.Actor();
     ctx._tagMenu = new St.BoxLayout({
-        vertical: true,
+        orientation: Clutter.Orientation.VERTICAL,
         visible: false,
         reactive: true,
         style_class: 'rudra-dropdown-menu rudra-dropdown-menu-tag'
@@ -410,7 +410,7 @@ export function setupTagMenu(ctx) {
     ctx._tagScroll.set_policy(St.PolicyType.NEVER, St.PolicyType.AUTOMATIC);
     ctx._tagScroll.set_overlay_scrollbars(false);
     ctx._tagScroll.add_style_class_name('rudra-scroll-clear');
-    ctx._tagList = new St.BoxLayout({ vertical: true, x_expand: true });
+    ctx._tagList = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true });
     ctx._tagScroll.set_child(ctx._tagList);
     ctx._tagMenu.add_child(ctx._tagScroll);
 
@@ -421,7 +421,7 @@ export function setupTagMenu(ctx) {
 
         tags.forEach(tag => {
             let itemBtn = new St.Button({ reactive: true, x_expand: true, style_class: 'rudra-menu-item' });
-            let box = new St.BoxLayout({ vertical: false, x_expand: true });
+            let box = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
             let isSelected = SnippetManager.getTagFilter() === tag;
             let checkIcon = new St.Icon({
                 icon_name: 'object-select-symbolic',

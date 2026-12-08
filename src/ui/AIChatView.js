@@ -77,7 +77,7 @@ export function showAIGuide(ctx) {
     } catch (e) { }
     guideLabel.clutter_text.set_markup(AI_GUIDE_TEXT);
 
-    let linkRow = new St.BoxLayout({ vertical: false, style: 'margin-top: 20px;' });
+    let linkRow = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, style: 'margin-top: 20px;' });
     let geminiBtn = new St.Button({ reactive: true, style: 'background-color: rgba(255,255,255,0.1); border-radius: 6px; padding: 8px 16px; margin-right: 12px;' });
     geminiBtn.set_child(new St.Label({ text: '🌐 Open Gemini Console', style: 'color: #7dcfff; font-weight: bold;' }));
     geminiBtn.connect('clicked', () => { Gio.AppInfo.launch_default_for_uri('https://aistudio.google.com', null); if (ctx._launcher) ctx._launcher.close(); });
@@ -88,7 +88,7 @@ export function showAIGuide(ctx) {
 
     linkRow.add_child(geminiBtn); linkRow.add_child(groqBtn);
 
-    let linkRow2 = new St.BoxLayout({ vertical: false, style: 'margin-top: 12px;' });
+    let linkRow2 = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, style: 'margin-top: 12px;' });
     
     let perpBtn = new St.Button({ reactive: true, style: 'background-color: rgba(255,255,255,0.1); border-radius: 6px; padding: 8px 16px; margin-right: 12px;' });
     perpBtn.set_child(new St.Label({ text: '🌐 Open Perplexity Console', style: 'color: #7dcfff; font-weight: bold;' }));
@@ -101,7 +101,7 @@ export function showAIGuide(ctx) {
     linkRow2.add_child(perpBtn);
     linkRow2.add_child(cohereBtn);
 
-    let guideBox = new St.BoxLayout({ vertical: true, x_expand: true });
+    let guideBox = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true });
     guideBox.add_child(guideLabel); 
     guideBox.add_child(linkRow);
     guideBox.add_child(linkRow2);
@@ -195,10 +195,10 @@ export function showAIView(ctx, question, existingChatData = null, isNewEmpty = 
     ctx._scrollView.set_height(480);
     const _redirectToMain = () => ctx.closeFormBox();
 
-    let headerRow = new St.BoxLayout({ vertical: false, x_expand: true, style_class: 'rudra-form-title-row' });
+    let headerRow = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true, style_class: 'rudra-form-title-row' });
     
     let backBtn = new St.Button({ reactive: true, style_class: 'rudra-back-btn' });
-    let backBox = new St.BoxLayout({ vertical: false, y_align: Clutter.ActorAlign.CENTER });
+    let backBox = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, y_align: Clutter.ActorAlign.CENTER });
     backBox.add_child(new St.Icon({ icon_name: 'go-previous-symbolic', icon_size: 14, style: 'color: rgba(255,255,255,0.65);' }));
     backBtn.set_child(backBox);
     backBtn.connect('clicked', _redirectToMain);
@@ -223,7 +223,7 @@ export function showAIView(ctx, question, existingChatData = null, isNewEmpty = 
         style_class: 'rudra-cat-btn'
     });
     
-    let provBox = new St.BoxLayout({ vertical: false, y_align: Clutter.ActorAlign.CENTER });
+    let provBox = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, y_align: Clutter.ActorAlign.CENTER });
     let provLabel = new St.Label({ 
         text: currentProv.name, 
         style: 'color: rgba(255,255,255,0.9); font-size: 14px; font-weight: bold; margin-right: 6px;',
@@ -243,7 +243,7 @@ export function showAIView(ctx, question, existingChatData = null, isNewEmpty = 
 
     ctx._aiProviderMenuWrapper = new Clutter.Actor();
     let providerMenu = new St.BoxLayout({ 
-        vertical: true, 
+        orientation: Clutter.Orientation.VERTICAL, 
         visible: false, 
         reactive: true,
         style_class: 'rudra-dropdown-menu',
@@ -254,7 +254,7 @@ export function showAIView(ctx, question, existingChatData = null, isNewEmpty = 
         let isSelected = p.id === ctx._aiProviderId;
         let itemBtn = new St.Button({ reactive: true, x_expand: true, style_class: 'rudra-menu-item' });
         
-        let box = new St.BoxLayout({ vertical: false, x_expand: true });
+        let box = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
         let checkIcon = new St.Icon({
             icon_name: 'object-select-symbolic',
             icon_size: 14,
@@ -357,7 +357,7 @@ export function showAIView(ctx, question, existingChatData = null, isNewEmpty = 
     let chatScroll = new St.ScrollView({ x_expand: true, y_expand: true, style: 'padding-right: 8px;' });
     chatScroll.set_policy(St.PolicyType.NEVER, St.PolicyType.AUTOMATIC);
     chatScroll.set_overlay_scrollbars(false); chatScroll.add_style_class_name('rudra-scroll-clear');
-    let chatBox = new St.BoxLayout({ vertical: true, x_expand: true, style: 'padding-bottom: 12px;' });
+    let chatBox = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true, style: 'padding-bottom: 12px;' });
 
     let lastUserBubble = null;
     
@@ -397,15 +397,15 @@ export function showAIView(ctx, question, existingChatData = null, isNewEmpty = 
 
     if (ctx._aiChatHistory && ctx._aiChatHistory.length > 0) {
         ctx._aiChatHistory.forEach(msg => {
-            let bubble = new St.BoxLayout({ vertical: true, x_expand: true, style: 'margin-bottom: 16px;' });
+            let bubble = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true, style: 'margin-bottom: 16px;' });
             if (msg.role === 'user') lastUserBubble = bubble;
 
-            let headerRow = new St.BoxLayout({ vertical: false, x_expand: true, style: 'margin-bottom: 8px;' });
+            let headerRow = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true, style: 'margin-bottom: 8px;' });
             let senderIcon = new St.Icon({ icon_name: msg.role === 'user' ? 'avatar-default-symbolic' : 'system-run-symbolic', icon_size: 16, style: 'color: #7aa2f7; margin-right: 8px;' });
             let senderName = new St.Label({ text: msg.role === 'user' ? 'You' : 'AI Assistant', style: 'font-weight: bold; color: #7aa2f7; font-size: 11pt;' });
             headerRow.add_child(senderIcon); headerRow.add_child(senderName); bubble.add_child(headerRow);
 
-            let blocksContainer = new St.BoxLayout({ vertical: true, x_expand: true });
+            let blocksContainer = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true });
             let blocks = _parseMarkdownBlocks(msg.rawContent || msg.content);
 
             blocks.forEach(block => {
@@ -420,12 +420,12 @@ export function showAIView(ctx, question, existingChatData = null, isNewEmpty = 
                     _attachEntryScroll(textEntry, false); blocksContainer.add_child(textEntry);
                 }
                 else if (block.type === 'code') {
-                    let codeContainer = new St.BoxLayout({ vertical: true, x_expand: true, style: 'margin-top: 4px; margin-bottom: 12px; border-radius: 8px; background-color: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08);' });
-                    let codeHeader = new St.BoxLayout({ vertical: false, x_expand: true, style: 'padding: 6px 12px; background-color: rgba(255,255,255,0.05); border-radius: 8px 8px 0 0;' });
+                    let codeContainer = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true, style: 'margin-top: 4px; margin-bottom: 12px; border-radius: 8px; background-color: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08);' });
+                    let codeHeader = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true, style: 'padding: 6px 12px; background-color: rgba(255,255,255,0.05); border-radius: 8px 8px 0 0;' });
                     let langLabel = new St.Label({ text: block.language, style: 'color: rgba(255,255,255,0.6); font-size: 10.5pt; font-weight: bold;', y_align: Clutter.ActorAlign.CENTER });
                     let spacer = new St.Widget({ x_expand: true });
                     let copyBtn = new St.Button({ reactive: true, style: 'padding: 4px 6px; border-radius: 4px; background-color: transparent;' });
-                    let copyBox = new St.BoxLayout({ vertical: false });
+                    let copyBox = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL });
                     let copyIcon = new St.Icon({ icon_name: 'edit-copy-symbolic', icon_size: 14, style: 'color: rgba(255,255,255,0.6);' });
                     let copyText = new St.Label({ text: 'Copy Code', style: 'color: rgba(255,255,255,0.6); font-size: 9.5pt; margin-left: 6px;', y_align: Clutter.ActorAlign.CENTER });
                     copyBox.add_child(copyIcon); copyBox.add_child(copyText); copyBtn.set_child(copyBox);
@@ -456,10 +456,10 @@ export function showAIView(ctx, question, existingChatData = null, isNewEmpty = 
             bubble.add_child(blocksContainer);
 
             if (msg.links && msg.links.length > 0) {
-                let linkBox = new St.BoxLayout({ vertical: true, style: 'margin-top: 4px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);' });
+                let linkBox = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, style: 'margin-top: 4px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);' });
                 msg.links.forEach(url => {
                     let btn = new St.Button({ reactive: true, style_class: 'rudra-menu-item', style: 'padding: 8px 12px; border-radius: 6px; background-color: rgba(255,255,255,0.05); margin-bottom: 6px;' });
-                    let row = new St.BoxLayout({ vertical: false });
+                    let row = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL });
                     row.add_child(new St.Icon({ icon_name: 'web-browser-symbolic', icon_size: 14, style: 'color: #7dcfff; margin-right: 8px;', y_align: Clutter.ActorAlign.CENTER }));
                     row.add_child(new St.Label({ text: url, style: 'color: #7dcfff; font-size: 11pt;', y_align: Clutter.ActorAlign.CENTER }));
                     btn.set_child(row);
@@ -471,7 +471,7 @@ export function showAIView(ctx, question, existingChatData = null, isNewEmpty = 
             chatBox.add_child(bubble);
         });
     } else if (ctx._aiChatHistory && ctx._aiChatHistory.length === 0) {
-        let welcomeBox = new St.BoxLayout({ vertical: true, x_align: Clutter.ActorAlign.CENTER, style: 'margin-top: 20px;' });
+        let welcomeBox = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_align: Clutter.ActorAlign.CENTER, style: 'margin-top: 20px;' });
         welcomeBox.add_child(new St.Icon({ icon_name: 'system-run-symbolic', icon_size: 48, style: 'color: rgba(255,255,255,0.2); margin-bottom: 12px;', x_align: Clutter.ActorAlign.CENTER }));
         welcomeBox.add_child(new St.Label({ text: 'What can I help you with?', style: 'font-size: 14pt; color: rgba(255,255,255,0.4);', x_align: Clutter.ActorAlign.CENTER }));
         chatBox.add_child(welcomeBox);
@@ -494,7 +494,7 @@ export function showAIView(ctx, question, existingChatData = null, isNewEmpty = 
         return GLib.SOURCE_REMOVE;
     });
 
-    let inputRow = new St.BoxLayout({ vertical: false, x_expand: true, style: 'margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px;' });
+    let inputRow = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true, style: 'margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px;' });
     let promptEntry = new St.Entry({ hint_text: 'Ask AI...', can_focus: true, x_expand: true, style_class: 'rudra-editor-entry', style: `font-family: "${ctx._fontFamily}"; font-size: ${ctx._fontSizePt}pt;` });
 
     promptEntry.clutter_text.connect('key-press-event', (actor, event) => {

@@ -69,14 +69,14 @@ export class SearchResults {
         this._scrollView.add_style_class_name('rudra-scroll-clear');
 
         this._contentBox = new St.BoxLayout({
-            vertical: true,
+            orientation: Clutter.Orientation.VERTICAL,
             x_expand: true,
             style: 'background: transparent; background-image: none; box-shadow: none; border: none;'
         });
 
-        this._listBox = new St.BoxLayout({ vertical: true, x_expand: true });
-        this._gridBox = new St.BoxLayout({ vertical: true, x_expand: true, style: 'padding: 14px;' });
-        this._snippetFormBox = new St.BoxLayout({ vertical: true, x_expand: true, visible: false, style_class: 'rudra-form-box' });
+        this._listBox = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true });
+        this._gridBox = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true, style: 'padding: 14px;' });
+        this._snippetFormBox = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true, visible: false, style_class: 'rudra-form-box' });
 
         this._contentBox.add_child(this._listBox);
         this._contentBox.add_child(this._gridBox);
@@ -118,9 +118,9 @@ export class SearchResults {
     }
 
     createFormTitleRow(title, backCallback) {
-        let titleRow = new St.BoxLayout({ vertical: false, x_expand: true, style_class: 'rudra-form-title-row' });
+        let titleRow = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true, style_class: 'rudra-form-title-row' });
         let backBtn = new St.Button({ reactive: true, style_class: 'rudra-back-btn' });
-        let backBox = new St.BoxLayout({ vertical: false, y_align: Clutter.ActorAlign.CENTER });
+        let backBox = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, y_align: Clutter.ActorAlign.CENTER });
         backBox.add_child(new St.Icon({ icon_name: 'go-previous-symbolic', icon_size: 14, style: 'color: rgba(255,255,255,0.65);' }));
         backBtn.set_child(backBox);
         backBtn.connect('clicked', backCallback);
@@ -415,7 +415,7 @@ export class SearchResults {
             let rowBox = null;
             this._resultsData.forEach((item, index) => {
                 if (index % EMOJI_PER_ROW === 0) {
-                    rowBox = new St.BoxLayout({ vertical: false, style: index > 0 ? 'margin-top: 10px;' : '' });
+                    rowBox = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, style: index > 0 ? 'margin-top: 10px;' : '' });
                     this._gridBox.add_child(rowBox);
                 }
                 this._createEmojiItem(item, index, colors, rowBox, emojiBox, emojiFont);
@@ -438,7 +438,7 @@ export class SearchResults {
             let rowBox = null;
             this._resultsData.forEach((item, index) => {
                 if (index % ICON_PER_ROW === 0) {
-                    rowBox = new St.BoxLayout({ vertical: false, style: index > 0 ? 'margin-top: 10px;' : '' });
+                    rowBox = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, style: index > 0 ? 'margin-top: 10px;' : '' });
                     this._gridBox.add_child(rowBox);
                 }
                 this._createIconItem(item, index, colors, rowBox, iconBox);
@@ -603,7 +603,7 @@ export class SearchResults {
         });
 
         let rowYAlign = item.isMultiline ? Clutter.ActorAlign.START : Clutter.ActorAlign.CENTER;
-        let rowBox = new St.BoxLayout({ vertical: false, x_expand: true, y_align: rowYAlign, style_class: 'rudra-list-clear', style: 'padding: 8px;' });
+        let rowBox = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true, y_align: rowYAlign, style_class: 'rudra-list-clear', style: 'padding: 8px;' });
 
         if (item.colorHex) {
             rowBox.add_child(new St.Widget({ style: `background-color: ${item.colorHex}; border-radius: 8px; min-width: 36px; min-height: 36px; border: 1px solid rgba(255,255,255,0.2);` }));
@@ -619,7 +619,7 @@ export class SearchResults {
         }
 
         let textColumnYAlign = item.isMultiline ? Clutter.ActorAlign.START : Clutter.ActorAlign.CENTER;
-        let textColumn = new St.BoxLayout({ vertical: true, x_expand: true, y_align: textColumnYAlign, style: 'margin-left: 12px;' });
+        let textColumn = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true, y_align: textColumnYAlign, style: 'margin-left: 12px;' });
         
         let nameLabel = new St.Label({ style: `font-family: "${this._fontFamily}"; font-size: ${this._fontSizePt}pt;` });
         nameLabel.clutter_text.use_markup = true; nameLabel.clutter_text.ellipsize = 3;
@@ -661,7 +661,7 @@ export class SearchResults {
         }
 
         if (item.type === 'snippet') {
-            let metaRow = new St.BoxLayout({ vertical: false, style: 'margin-top: 6px;' });
+            let metaRow = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, style: 'margin-top: 6px;' });
             if (item.useCount > 0) metaRow.add_child(new St.Label({ text: `${item.useCount}`, style: 'font-size: 8pt; color: #ff9e64; margin-right: 8px; font-weight: bold; padding-top: 1px;' }));
             if (item.tags && item.tags.length > 0) {
                 const subtleColors = [
@@ -712,7 +712,7 @@ export class SearchResults {
         }
 
         if (item.type === 'ai-chat-history') {
-            let actionBox = new St.BoxLayout({ vertical: false, y_align: Clutter.ActorAlign.CENTER });
+            let actionBox = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, y_align: Clutter.ActorAlign.CENTER });
             let pinBtn = new Clutter.Actor({ reactive: true, y_align: Clutter.ActorAlign.CENTER, margin_left: 6, layout_manager: new Clutter.BinLayout() });
             let pinHoverBg = new St.Widget({ style: 'background-color: rgba(255,255,255,0.12); border-radius: 8px;', opacity: 0, x_expand: true, y_expand: true });
             let pinIcon = new St.Icon({ icon_name: item.isPinned ? 'starred-symbolic' : 'non-starred-symbolic', icon_size: 16, style: `padding: 6px; color: ${item.isPinned ? '#ff9e64' : 'rgba(255,255,255,0.5)'};` });

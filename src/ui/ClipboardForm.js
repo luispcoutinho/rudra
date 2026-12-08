@@ -19,6 +19,7 @@
 import St from 'gi://St';
 import GLib from 'gi://GLib';
 import Clutter from 'gi://Clutter';
+import Cogl from 'gi://Cogl';
 
 import { ClipboardManager } from '../services/ClipboardManager.js';
 
@@ -44,7 +45,7 @@ export function showClipboardEditForm(ctx, item) {
         contentText.clutter_text.single_line_mode = false; contentText.clutter_text.line_wrap = true;
         contentText.clutter_text.line_wrap_mode = 2; contentText.clutter_text.activatable = false;
         contentText.clutter_text.ellipsize = 0; contentText.clutter_text.cursor_visible = true;
-        contentText.clutter_text.cursor_size = 2; contentText.clutter_text.cursor_color = new Clutter.Color({ red: 122, green: 162, blue: 247, alpha: 255 });
+        contentText.clutter_text.cursor_size = 2; contentText.clutter_text.cursor_color = new Cogl.Color({ red: 122, green: 162, blue: 247, alpha: 255 });
     } catch (e) { }
 
     contentText.set_text(item.text || '');
@@ -74,7 +75,7 @@ export function showClipboardEditForm(ctx, item) {
     contentText.clutter_text.connect('text-changed', () => _updateCbHeight(true));
     contentText.clutter_text.connect('cursor-changed', () => _updateCbHeight(true));
 
-    let entryWrapperBox = new St.BoxLayout({ vertical: true, x_expand: true });
+    let entryWrapperBox = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true });
     entryWrapperBox.add_child(contentText); contentScroll.set_child(entryWrapperBox);
     GLib.timeout_add(GLib.PRIORITY_DEFAULT, 100, () => { _updateCbHeight(); return GLib.SOURCE_REMOVE; });
     contentScroll.connect('button-press-event', () => { global.stage.set_key_focus(contentText.clutter_text); return Clutter.EVENT_STOP; });
@@ -82,7 +83,7 @@ export function showClipboardEditForm(ctx, item) {
 
     ctx._snippetFormBox.add_child(new St.Widget({ style: 'height: 1px; background-color: rgba(255,255,255,0.07); margin-bottom: 14px;', x_expand: true }));
 
-    let btnRow = new St.BoxLayout({ vertical: false, x_expand: true });
+    let btnRow = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
     btnRow.add_child(new St.Widget({ x_expand: true }));
 
     let cancelBtn = new St.Button({ label: '  Cancel  ', reactive: true, style_class: 'rudra-btn-cancel' });

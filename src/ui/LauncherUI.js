@@ -282,13 +282,13 @@ export class LauncherUI {
         try { initialWidth = this._settings.get_int('launcher-width'); } catch (e) { }
 
         this._contentBox = new St.BoxLayout({
-            vertical: true,
+            orientation: Clutter.Orientation.VERTICAL,
             width: initialWidth,
             style: 'background: transparent; background-image: none; box-shadow: none;'
         });
 
         this._headerBox = new St.BoxLayout({
-            vertical: false,
+            orientation: Clutter.Orientation.HORIZONTAL,
             reactive: true,
             x_expand: true,
             style: 'padding: 16px 20px; background: transparent; background-image: none; box-shadow: none;'

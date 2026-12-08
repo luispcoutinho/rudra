@@ -19,6 +19,7 @@
 import St from 'gi://St';
 import GLib from 'gi://GLib';
 import Clutter from 'gi://Clutter';
+import Cogl from 'gi://Cogl';
 
 import { PLUGIN_GUIDE_TEXT } from '../data/PluginGuide.js';
 import { readPlugin, savePlugin, deletePlugin } from '../services/PluginManager.js';
@@ -34,7 +35,7 @@ export function showPluginForm(ctx, filename = null) {
     let titleRow = ctx.createFormTitleRow(filename ? 'Edit Plugin' : 'New Plugin', _redirectToPluginList);
     ctx._snippetFormBox.add_child(titleRow);
 
-    let nameCol = new St.BoxLayout({ vertical: true, x_expand: true, style: 'margin-bottom: 14px;' });
+    let nameCol = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true, style: 'margin-bottom: 14px;' });
     nameCol.add_child(makeLabel('FILENAME (must end with .py or .sh)'));
     let nameEntry = new St.Entry({ hint_text: 'e.g. weather.py', can_focus: true, x_expand: true, style_class: 'rudra-form-entry' });
     if (filename) nameEntry.set_text(filename);
@@ -52,7 +53,7 @@ export function showPluginForm(ctx, filename = null) {
         contentText.clutter_text.single_line_mode = false; contentText.clutter_text.line_wrap = false;
         contentText.clutter_text.activatable = false; contentText.clutter_text.ellipsize = 0;
         contentText.clutter_text.cursor_visible = true; contentText.clutter_text.cursor_size = 2;
-        contentText.clutter_text.cursor_color = new Clutter.Color({ red: 122, green: 162, blue: 247, alpha: 255 });
+        contentText.clutter_text.cursor_color = new Cogl.Color({ red: 122, green: 162, blue: 247, alpha: 255 });
     } catch (e) { }
 
     if (filename) contentText.set_text(readPlugin(filename));
@@ -81,14 +82,14 @@ export function showPluginForm(ctx, filename = null) {
     contentText.clutter_text.connect('text-changed', () => _updatePluginHeight(true));
     contentText.clutter_text.connect('cursor-changed', () => _updatePluginHeight(true));
 
-    let entryWrapperBox = new St.BoxLayout({ vertical: true, x_expand: true });
+    let entryWrapperBox = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true });
     entryWrapperBox.add_child(contentText);
     contentScroll.set_child(entryWrapperBox);
     GLib.timeout_add(GLib.PRIORITY_DEFAULT, 100, () => { _updatePluginHeight(); return GLib.SOURCE_REMOVE; });
     contentScroll.connect('button-press-event', () => { global.stage.set_key_focus(contentText.clutter_text); return Clutter.EVENT_STOP; });
     ctx._snippetFormBox.add_child(contentScroll);
 
-    let btnRow = new St.BoxLayout({ vertical: false, x_expand: true });
+    let btnRow = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
     let gap = new St.Widget({ x_expand: true });
 
     if (filename) {
@@ -142,7 +143,7 @@ export function showPluginGuide(ctx) {
     } catch (e) { }
     guideLabel.clutter_text.set_markup(PLUGIN_GUIDE_TEXT);
 
-    let guideBox = new St.BoxLayout({ vertical: true, x_expand: true });
+    let guideBox = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true });
     guideBox.add_child(guideLabel);
     guideScroll.set_child(guideBox);
     ctx._snippetFormBox.add_child(guideScroll);

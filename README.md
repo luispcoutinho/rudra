@@ -8,7 +8,7 @@
 
 Instant access to AI assistants, clipboard history, snippets, files, and system commands - all from a single keystroke.
 
-[![GNOME Shell](https://img.shields.io/badge/GNOME_Shell-45_|_46_|_47_|_48_|_49_|_50-4A86CF?style=flat-square&logo=gnome&logoColor=white)](https://extensions.gnome.org/extension/9342/rudra/)
+[![GNOME Shell](https://img.shields.io/badge/GNOME_Shell-45_|_46_|_47_|_48_|_49_|_50_|_51-4A86CF?style=flat-square&logo=gnome&logoColor=white)](https://extensions.gnome.org/extension/9342/rudra/)
 [![License](https://img.shields.io/badge/License-GPL_3.0-green?style=flat-square)](LICENSE)
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-❤️-EA4AAA?style=flat-square)](https://github.com/sponsors/NarkAgni)
 

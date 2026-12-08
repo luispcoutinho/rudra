@@ -19,6 +19,7 @@
 import St from 'gi://St';
 import GLib from 'gi://GLib';
 import Clutter from 'gi://Clutter';
+import Cogl from 'gi://Cogl';
 
 import { searchIcons } from '../browsers/IconBrowser.js';
 import { searchEmojis } from '../browsers/EmojiBrowser.js';
@@ -46,19 +47,19 @@ export function showSnippetForm(ctx, snippet = null) {
     let currentSelectedIcon = snippet && snippet.icon ? snippet.icon : 'accessories-text-editor-symbolic';
     let iconDisplay;
 
-    let topRow = new St.BoxLayout({ vertical: false, x_expand: true });
-    let iconCol = new St.BoxLayout({ vertical: true, style: 'margin-right: 10px; margin-bottom: 14px;' });
+    let topRow = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
+    let iconCol = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, style: 'margin-right: 10px; margin-bottom: 14px;' });
     iconCol.add_child(makeLabel('ICON'));
     iconDisplay = new St.Widget({ layout_manager: new Clutter.BinLayout(), x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER, style: 'min-width: 24px;' });
     iconBtn = new St.Button({ reactive: true, child: iconDisplay, style_class: 'rudra-icon-btn' });
     iconCol.add_child(iconBtn);
 
-    let nameCol = new St.BoxLayout({ vertical: true, x_expand: true, style: 'margin-right: 10px;' });
+    let nameCol = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true, style: 'margin-right: 10px;' });
     nameCol.add_child(makeLabel('NAME'));
     nameEntry = makeEntry('e.g. Meeting Link', snippet ? snippet.name : '');
     nameCol.add_child(nameEntry);
 
-    let triggerCol = new St.BoxLayout({ vertical: true, style: 'min-width: 190px;' });
+    let triggerCol = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, style: 'min-width: 190px;' });
     triggerCol.add_child(makeLabel('TRIGGER / KEYWORD'));
     triggerEntry = makeEntry('!meet', snippet ? snippet.trigger : '');
     triggerCol.add_child(triggerEntry);
@@ -66,8 +67,8 @@ export function showSnippetForm(ctx, snippet = null) {
     topRow.add_child(iconCol); topRow.add_child(nameCol); topRow.add_child(triggerCol);
     ctx._snippetFormBox.add_child(topRow);
 
-    let tagsRow = new St.BoxLayout({ vertical: false, x_expand: true, style: 'margin-bottom: 10px;' });
-    let tagsCol = new St.BoxLayout({ vertical: true, x_expand: true });
+    let tagsRow = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true, style: 'margin-bottom: 10px;' });
+    let tagsCol = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true });
     tagsCol.add_child(makeLabel('TAGS (Comma separated)'));
     let existingTagsStr = snippet && snippet.tags ? snippet.tags.join(', ') : '';
     tagsEntry = makeEntry('e.g. work, code, personal', existingTagsStr);
@@ -83,13 +84,13 @@ export function showSnippetForm(ctx, snippet = null) {
     };
     updateCurrentIconDisplay(currentSelectedIcon);
 
-    let iconPickerBox = new St.BoxLayout({ vertical: true, visible: false, style_class: 'rudra-icon-picker' });
+    let iconPickerBox = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, visible: false, style_class: 'rudra-icon-picker' });
     let pickerSearch = new St.Entry({ hint_text: 'Search icons/emojis...', can_focus: true, x_expand: true, style_class: 'rudra-menu-search' });
     iconPickerBox.add_child(pickerSearch);
 
-    let lowerSectionBox = new St.BoxLayout({ vertical: true, x_expand: true });
+    let lowerSectionBox = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true });
     let activeTab = 'emojis';
-    let tabRow = new St.BoxLayout({ vertical: false, style: 'margin-bottom: 12px;' });
+    let tabRow = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, style: 'margin-bottom: 12px;' });
     let emojiTabBtn = new St.Button({ label: '  Emojis  ', reactive: true, style_class: 'rudra-tab-active' });
     let iconTabBtn = new St.Button({ label: '  Icons  ', reactive: true, style_class: 'rudra-tab-inactive' });
     tabRow.add_child(emojiTabBtn); tabRow.add_child(iconTabBtn);
@@ -99,7 +100,7 @@ export function showSnippetForm(ctx, snippet = null) {
     gridScroll.set_policy(St.PolicyType.NEVER, St.PolicyType.AUTOMATIC);
     gridScroll.set_overlay_scrollbars(false);
     gridScroll.add_style_class_name('rudra-scroll-clear');
-    let gridBox = new St.BoxLayout({ vertical: true, x_expand: true });
+    let gridBox = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true });
     gridScroll.set_child(gridBox);
     iconPickerBox.add_child(gridScroll);
 
@@ -113,7 +114,7 @@ export function showSnippetForm(ctx, snippet = null) {
         let slicedItems = items.slice(0, 80);
 
         slicedItems.forEach((item, i) => {
-            if (i % ITEMS_PER_ROW === 0) { row = new St.BoxLayout({ vertical: false, x_expand: true, style: 'margin-bottom: 6px;' }); gridBox.add_child(row); }
+            if (i % ITEMS_PER_ROW === 0) { row = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true, style: 'margin-bottom: 6px;' }); gridBox.add_child(row); }
             let btn = new St.Button({ reactive: true, x_expand: true, style_class: 'rudra-picker-item' });
             let valToSave = item.name;
             let iconContainer = new St.Widget({ layout_manager: new Clutter.BinLayout(), x_expand: true, y_expand: true, x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER });
@@ -151,7 +152,7 @@ export function showSnippetForm(ctx, snippet = null) {
         contentText.clutter_text.single_line_mode = false; contentText.clutter_text.line_wrap = true;
         contentText.clutter_text.line_wrap_mode = 2; contentText.clutter_text.activatable = false;
         contentText.clutter_text.ellipsize = 0; contentText.clutter_text.cursor_visible = true;
-        contentText.clutter_text.cursor_size = 2; contentText.clutter_text.cursor_color = new Clutter.Color({ red: 122, green: 162, blue: 247, alpha: 255 });
+        contentText.clutter_text.cursor_size = 2; contentText.clutter_text.cursor_color = new Cogl.Color({ red: 122, green: 162, blue: 247, alpha: 255 });
     } catch (e) { }
 
     if (snippet) contentText.set_text(snippet.text || '');
@@ -182,7 +183,7 @@ export function showSnippetForm(ctx, snippet = null) {
     contentText.clutter_text.connect('text-changed', () => _updateContentHeight(true));
     contentText.clutter_text.connect('cursor-changed', () => _updateContentHeight(true));
 
-    let entryWrapperBox = new St.BoxLayout({ vertical: true, x_expand: true });
+    let entryWrapperBox = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true });
     entryWrapperBox.add_child(contentText);
     contentScroll.set_child(entryWrapperBox);
     contentScroll.connect('button-press-event', () => { global.stage.set_key_focus(contentText.clutter_text); return Clutter.EVENT_STOP; });
@@ -208,7 +209,7 @@ export function showSnippetForm(ctx, snippet = null) {
 
     lowerSectionBox.add_child(new St.Widget({ style: 'height: 1px; background-color: rgba(255,255,255,0.07); margin-bottom: 14px; margin-top: 14px;', x_expand: true }));
 
-    let btnRow = new St.BoxLayout({ vertical: false, x_expand: true });
+    let btnRow = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
     let gap = new St.Widget({ x_expand: true });
 
     if (snippet) {
